@@ -17,6 +17,7 @@ RESORTS = [
     ("jackson-hole", "Jackson Hole", "WY", "689:WY:SNTL", "Phillips Bench", 8170),
     ("big-sky", "Big Sky", "MT", "590:MT:SNTL", "Lone Mountain", 8820),
     ("wolf-creek", "Wolf Creek", "CO", "874:CO:SNTL", "Wolf Creek Summit", 10930),
+    ("steamboat", "Steamboat", "CO", "709:CO:SNTL", "Rabbit Ears", 9390),
 ]
 N_PAST = 10           # completed seasons kept behind the current one
 N_DAYS = 243          # Oct 1 .. May 31

@@ -2,7 +2,7 @@
 <title>Powder Ledger</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
-/* Layout: a dusk-sky hero holding seven snow stakes (the resort picker), then one resort's
+/* Layout: a dusk-sky hero holding eight snow stakes (the resort picker), then one resort's
    ledger below it: headline numbers, the season curve, and the season-by-season table. */
 :root {
   --bg: #edf1f6;
@@ -65,7 +65,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .eyebrow { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hero-ink-2); font-weight: 500; }
 .hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(44px, 9vw, 84px); line-height: 0.92; letter-spacing: 0.005em; text-transform: uppercase; margin: 6px 0 10px; text-wrap: balance; }
 .hero p.lede { margin: 0; max-width: 46ch; color: var(--hero-ink-2); font-size: 16px; }
-.stakes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+.stakes { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
 .stake { background: var(--hero-card); border: 1px solid var(--hero-rule); border-radius: 10px; padding: 10px 6px 12px; color: var(--hero-ink);
   display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; text-align: center;
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background-color .2s, border-color .2s, transform .2s; }
@@ -208,7 +208,7 @@ footer a { color: inherit; }
     <div>
       <div class="eyebrow" id="asof">SNOTEL snow stations</div>
       <h1>Powder Ledger</h1>
-      <p class="lede">This winter's snowfall at seven resorts, set against each of the last ten seasons.</p>
+      <p class="lede">This winter's snowfall at eight resorts, set against each of the last ten seasons.</p>
     </div>
     <div class="stakes" id="stakes" aria-label="Choose a resort"></div>
     <ul class="stake-key" id="stakekey" hidden>

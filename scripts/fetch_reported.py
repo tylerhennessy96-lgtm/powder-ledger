@@ -6,7 +6,7 @@ Usage: fetch_reported.py <out reported.json>
 Each mountain is read from the resort's own public snow-report page or the data
 feed that page loads. A mountain that cannot be read keeps its previous entry
 (with its old date), so one broken source never blanks the page or fails the run.
-Winter Park and resorts that publish no season total are listed with total = null.
+Winter Park, Steamboat and resorts that publish no season total are listed with total = null.
 """
 import datetime as dt
 import html
@@ -112,6 +112,7 @@ SOURCES = {
     ],
     "big-sky": [("Big Sky", "https://www.bigskyresort.com/snow-report", bigsky)],
     "wolf-creek": [("Wolf Creek", "https://wolfcreekski.com/snow-report/", wolfcreek)],
+    "steamboat": [("Steamboat", "https://www.steamboat.com/the-mountain/mountain-report", None)],
 }
 
 

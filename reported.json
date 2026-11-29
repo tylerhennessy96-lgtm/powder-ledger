@@ -18,7 +18,7 @@
     "url": "https://www.aspensnowmass.com/four-mountains/snow-report",
     "total": null,
     "base": 13.0,
-    "asOf": "2026-11-28",
+    "asOf": "2026-11-29",
     "auto": true,
     "secondary": false
    },
@@ -27,7 +27,7 @@
     "url": "https://www.aspensnowmass.com/four-mountains/snow-report",
     "total": null,
     "base": 18.0,
-    "asOf": "2026-11-28",
+    "asOf": "2026-11-29",
     "auto": true,
     "secondary": false
    }
@@ -46,8 +46,8 @@
     "name": "Alta",
     "url": "https://www.alta.com/weather",
     "total": 75.0,
-    "base": 39.0,
-    "asOf": "2026-11-28",
+    "base": 38.0,
+    "asOf": "2026-11-29",
     "auto": true,
     "secondary": false
    }
@@ -102,6 +102,17 @@
     "base": 36.0,
     "asOf": "2026-11-28",
     "auto": true,
+    "secondary": false
+   }
+  ],
+  "steamboat": [
+   {
+    "name": "Steamboat",
+    "url": "https://www.steamboat.com/the-mountain/mountain-report",
+    "total": null,
+    "base": null,
+    "asOf": null,
+    "auto": false,
     "secondary": false
    }
   ]

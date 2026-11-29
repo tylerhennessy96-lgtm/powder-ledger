@@ -25,7 +25,7 @@ jobs:
           python3 - <<'PY'
           import json, datetime as dt
           d = json.load(open("data.json"))
-          assert len(d["resorts"]) == 7, len(d["resorts"])
+          assert len(d["resorts"]) == 8, len(d["resorts"])
           assert all(len(r["seasons"]) == 11 for r in d["resorts"])
           age = (dt.date.today() - dt.date.fromisoformat(d["through"])).days
           assert 0 <= age <= 3, f"data is {age} days old"
