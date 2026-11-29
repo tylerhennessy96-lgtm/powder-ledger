@@ -1,5 +1,5 @@
 {
- "fetched": "2026-11-28",
+ "fetched": "2026-11-29",
  "resorts": {
   "winter-park": [
    {
@@ -36,7 +36,7 @@
    {
     "name": "Snowbird",
     "url": "https://www.snowbird.com/the-mountain/mountain-report/current-conditions-weather/",
-    "total": 80.0,
+    "total": 84.0,
     "base": 37.0,
     "asOf": "2026-11-28",
     "auto": true,
@@ -46,7 +46,7 @@
     "name": "Alta",
     "url": "https://www.alta.com/weather",
     "total": 75.0,
-    "base": 38.0,
+    "base": 39.0,
     "asOf": "2026-11-28",
     "auto": true,
     "secondary": false
@@ -58,7 +58,7 @@
     "url": "https://www.skitaos.com/weather",
     "total": 23.8,
     "base": 18.0,
-    "asOf": "2026-11-28",
+    "asOf": "2026-11-29",
     "auto": true,
     "secondary": false
    }
@@ -89,7 +89,7 @@
     "url": "https://www.bigskyresort.com/snow-report",
     "total": null,
     "base": 22.0,
-    "asOf": "2026-11-28",
+    "asOf": "2026-11-29",
     "auto": true,
     "secondary": false
    }
@@ -99,8 +99,8 @@
     "name": "Wolf Creek",
     "url": "https://wolfcreekski.com/snow-report/",
     "total": 72.0,
-    "base": 37.0,
-    "asOf": "2026-11-27",
+    "base": 36.0,
+    "asOf": "2026-11-28",
     "auto": true,
     "secondary": false
    }
