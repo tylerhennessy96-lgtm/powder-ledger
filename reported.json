@@ -17,7 +17,7 @@
     "name": "Aspen Mountain",
     "url": "https://www.aspensnowmass.com/four-mountains/snow-report",
     "total": null,
-    "base": 13.0,
+    "base": 16.0,
     "asOf": "2026-11-29",
     "auto": true,
     "secondary": false
@@ -26,7 +26,7 @@
     "name": "Snowmass",
     "url": "https://www.aspensnowmass.com/four-mountains/snow-report",
     "total": null,
-    "base": 18.0,
+    "base": 21.0,
     "asOf": "2026-11-29",
     "auto": true,
     "secondary": false
@@ -37,8 +37,8 @@
     "name": "Snowbird",
     "url": "https://www.snowbird.com/the-mountain/mountain-report/current-conditions-weather/",
     "total": 84.0,
-    "base": 37.0,
-    "asOf": "2026-11-28",
+    "base": 39.0,
+    "asOf": "2026-11-29",
     "auto": true,
     "secondary": false
    },
@@ -67,18 +67,18 @@
    {
     "name": "Jackson Hole summit",
     "url": "https://www.jacksonhole.com/mountain-report",
-    "total": 62.0,
-    "base": 28.0,
-    "asOf": "2026-11-28",
+    "total": 67.0,
+    "base": 33.0,
+    "asOf": "2026-11-29",
     "auto": true,
     "secondary": false
    },
    {
     "name": "Jackson Hole mid-mountain",
     "url": "https://www.jacksonhole.com/mountain-report",
-    "total": 35.0,
-    "base": 16.0,
-    "asOf": "2026-11-28",
+    "total": 38.0,
+    "base": 17.0,
+    "asOf": "2026-11-29",
     "auto": true,
     "secondary": true
    }
@@ -88,7 +88,7 @@
     "name": "Big Sky",
     "url": "https://www.bigskyresort.com/snow-report",
     "total": null,
-    "base": 22.0,
+    "base": null,
     "asOf": "2026-11-29",
     "auto": true,
     "secondary": false
@@ -99,8 +99,8 @@
     "name": "Wolf Creek",
     "url": "https://wolfcreekski.com/snow-report/",
     "total": 72.0,
-    "base": 36.0,
-    "asOf": "2026-11-28",
+    "base": 35.0,
+    "asOf": "2026-11-29",
     "auto": true,
     "secondary": false
    }
