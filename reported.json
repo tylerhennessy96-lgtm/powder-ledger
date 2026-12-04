@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-03",
+ "fetched": "2026-12-04",
  "resorts": {
   "winter-park": [
    {
@@ -18,7 +18,7 @@
     "url": "https://www.aspensnowmass.com/four-mountains/snow-report",
     "total": null,
     "base": 19.0,
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-04",
     "auto": true,
     "secondary": false
    },
@@ -27,7 +27,7 @@
     "url": "https://www.aspensnowmass.com/four-mountains/snow-report",
     "total": null,
     "base": 24.0,
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-04",
     "auto": true,
     "secondary": false
    }
@@ -45,9 +45,9 @@
    {
     "name": "Alta",
     "url": "https://www.alta.com/weather",
-    "total": 78.0,
-    "base": 37.0,
-    "asOf": "2026-12-03",
+    "total": 80.0,
+    "base": 38.0,
+    "asOf": "2026-12-04",
     "auto": true,
     "secondary": false
    }
@@ -58,7 +58,7 @@
     "url": "https://www.skitaos.com/weather",
     "total": 26.2,
     "base": 21.0,
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-04",
     "auto": true,
     "secondary": false
    }
@@ -88,8 +88,8 @@
     "name": "Big Sky",
     "url": "https://www.bigskyresort.com/snow-report",
     "total": null,
-    "base": 20.0,
-    "asOf": "2026-12-03",
+    "base": 21.0,
+    "asOf": "2026-12-04",
     "auto": true,
     "secondary": false
    }
