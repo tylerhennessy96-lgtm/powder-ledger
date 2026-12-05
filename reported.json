@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-04",
+ "fetched": "2026-12-05",
  "resorts": {
   "winter-park": [
    {
@@ -17,8 +17,8 @@
     "name": "Aspen Mountain",
     "url": "https://www.aspensnowmass.com/four-mountains/snow-report",
     "total": null,
-    "base": 19.0,
-    "asOf": "2026-12-04",
+    "base": 21.0,
+    "asOf": "2026-12-05",
     "auto": true,
     "secondary": false
    },
@@ -26,8 +26,8 @@
     "name": "Snowmass",
     "url": "https://www.aspensnowmass.com/four-mountains/snow-report",
     "total": null,
-    "base": 25.0,
-    "asOf": "2026-12-04",
+    "base": 27.0,
+    "asOf": "2026-12-05",
     "auto": true,
     "secondary": false
    }
@@ -36,18 +36,18 @@
    {
     "name": "Snowbird",
     "url": "https://www.snowbird.com/the-mountain/mountain-report/current-conditions-weather/",
-    "total": 94.0,
+    "total": 105.0,
     "base": 50.0,
-    "asOf": "2026-12-04",
+    "asOf": "2026-12-05",
     "auto": true,
     "secondary": false
    },
    {
     "name": "Alta",
     "url": "https://www.alta.com/weather",
-    "total": 89.0,
-    "base": 49.0,
-    "asOf": "2026-12-04",
+    "total": 99.0,
+    "base": 55.0,
+    "asOf": "2026-12-05",
     "auto": true,
     "secondary": false
    }
@@ -56,9 +56,9 @@
    {
     "name": "Taos Ski Valley",
     "url": "https://www.skitaos.com/weather",
-    "total": 26.2,
-    "base": 21.0,
-    "asOf": "2026-12-04",
+    "total": 26.8,
+    "base": 22.0,
+    "asOf": "2026-12-05",
     "auto": true,
     "secondary": false
    }
@@ -67,18 +67,18 @@
    {
     "name": "Jackson Hole summit",
     "url": "https://www.jacksonhole.com/mountain-report",
-    "total": 78.0,
-    "base": 34.0,
-    "asOf": "2026-12-04",
+    "total": 82.0,
+    "base": 37.0,
+    "asOf": "2026-12-05",
     "auto": true,
     "secondary": false
    },
    {
     "name": "Jackson Hole mid-mountain",
     "url": "https://www.jacksonhole.com/mountain-report",
-    "total": 46.0,
-    "base": 21.0,
-    "asOf": "2026-12-04",
+    "total": 48.0,
+    "base": 24.0,
+    "asOf": "2026-12-05",
     "auto": true,
     "secondary": true
    }
@@ -88,8 +88,8 @@
     "name": "Big Sky",
     "url": "https://www.bigskyresort.com/snow-report",
     "total": null,
-    "base": 22.0,
-    "asOf": "2026-12-04",
+    "base": 27.0,
+    "asOf": "2026-12-05",
     "auto": true,
     "secondary": false
    }
@@ -98,9 +98,9 @@
    {
     "name": "Wolf Creek",
     "url": "https://wolfcreekski.com/snow-report/",
-    "total": 80.0,
-    "base": 40.0,
-    "asOf": "2026-12-04",
+    "total": 88.0,
+    "base": 54.0,
+    "asOf": "2026-12-05",
     "auto": true,
     "secondary": false
    }
