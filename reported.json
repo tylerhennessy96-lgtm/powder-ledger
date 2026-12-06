@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-05",
+ "fetched": "2026-12-06",
  "resorts": {
   "winter-park": [
    {
@@ -36,8 +36,8 @@
    {
     "name": "Snowbird",
     "url": "https://www.snowbird.com/the-mountain/mountain-report/current-conditions-weather/",
-    "total": 105.0,
-    "base": 50.0,
+    "total": 110.0,
+    "base": 56.0,
     "asOf": "2026-12-05",
     "auto": true,
     "secondary": false
@@ -45,8 +45,8 @@
    {
     "name": "Alta",
     "url": "https://www.alta.com/weather",
-    "total": 99.0,
-    "base": 55.0,
+    "total": 103.0,
+    "base": 58.0,
     "asOf": "2026-12-05",
     "auto": true,
     "secondary": false
@@ -57,8 +57,8 @@
     "name": "Taos Ski Valley",
     "url": "https://www.skitaos.com/weather",
     "total": 26.8,
-    "base": 22.0,
-    "asOf": "2026-12-05",
+    "base": 23.0,
+    "asOf": "2026-12-06",
     "auto": true,
     "secondary": false
    }
@@ -89,7 +89,7 @@
     "url": "https://www.bigskyresort.com/snow-report",
     "total": null,
     "base": 27.0,
-    "asOf": "2026-12-05",
+    "asOf": "2026-12-06",
     "auto": true,
     "secondary": false
    }
