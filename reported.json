@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-10",
+ "fetched": "2026-12-11",
  "resorts": {
   "winter-park": [
    {
@@ -18,7 +18,7 @@
     "url": "https://www.aspensnowmass.com/four-mountains/snow-report",
     "total": null,
     "base": 22.0,
-    "asOf": "2026-12-09",
+    "asOf": "2026-12-11",
     "auto": true,
     "secondary": false
    },
@@ -27,7 +27,7 @@
     "url": "https://www.aspensnowmass.com/four-mountains/snow-report",
     "total": null,
     "base": 27.0,
-    "asOf": "2026-12-09",
+    "asOf": "2026-12-11",
     "auto": true,
     "secondary": false
    }
@@ -37,8 +37,8 @@
     "name": "Snowbird",
     "url": "https://www.snowbird.com/the-mountain/mountain-report/current-conditions-weather/",
     "total": 110.0,
-    "base": 51.0,
-    "asOf": "2026-12-09",
+    "base": 49.0,
+    "asOf": "2026-12-10",
     "auto": true,
     "secondary": false
    },
@@ -46,8 +46,8 @@
     "name": "Alta",
     "url": "https://www.alta.com/weather",
     "total": 104.0,
-    "base": 48.0,
-    "asOf": "2026-12-09",
+    "base": 47.0,
+    "asOf": "2026-12-11",
     "auto": true,
     "secondary": false
    }
@@ -58,7 +58,7 @@
     "url": "https://www.skitaos.com/weather",
     "total": 30.5,
     "base": 27.0,
-    "asOf": "2026-12-10",
+    "asOf": "2026-12-11",
     "auto": true,
     "secondary": false
    }
@@ -67,18 +67,18 @@
    {
     "name": "Jackson Hole summit",
     "url": "https://www.jacksonhole.com/mountain-report",
-    "total": 91.0,
-    "base": 43.0,
-    "asOf": "2026-12-09",
+    "total": 99.0,
+    "base": 41.0,
+    "asOf": "2026-12-10",
     "auto": true,
     "secondary": false
    },
    {
     "name": "Jackson Hole mid-mountain",
     "url": "https://www.jacksonhole.com/mountain-report",
-    "total": 57.0,
-    "base": 25.0,
-    "asOf": "2026-12-09",
+    "total": 64.0,
+    "base": 28.0,
+    "asOf": "2026-12-10",
     "auto": true,
     "secondary": true
    }
@@ -88,8 +88,8 @@
     "name": "Big Sky",
     "url": "https://www.bigskyresort.com/snow-report",
     "total": null,
-    "base": 24.0,
-    "asOf": "2026-12-10",
+    "base": 23.0,
+    "asOf": "2026-12-11",
     "auto": true,
     "secondary": false
    }
