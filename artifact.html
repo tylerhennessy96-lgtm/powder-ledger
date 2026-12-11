@@ -27,6 +27,10 @@
   --hero-rule: rgba(214, 226, 248, 0.22);
   --snow: #f7fafe;
   --snow-shade: #c9d8ee;
+  --phone-wall-1: #a9b9cf;
+  --phone-wall-2: #6b819f;
+  --phone-bezel: #0b1020;
+  --phone-tile: rgba(255, 255, 255, 0.3);
   --avg-mark: #ff8a3d;
   --avg-case: rgba(8, 16, 38, 0.6);
   --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
@@ -83,6 +87,50 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .stake-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--hero-ink-2); margin: -8px 0 0; padding: 0; list-style: none; }
 .stake-key li { display: flex; align-items: center; gap: 6px; }
 .stake-key svg { flex: none; }
+
+.hero .wrap { min-height: 200px; }
+.eyebrow { padding-right: 56px; }
+.menu { position: absolute; top: 20px; right: max(16px, env(safe-area-inset-right, 0px)); z-index: 6; }
+.menu-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--hero-rule); background: var(--hero-card); color: var(--hero-ink); }
+.menu-btn:hover { border-color: rgba(214, 226, 248, 0.5); }
+.menu-list { position: absolute; right: 0; top: 52px; min-width: 200px; display: flex; flex-direction: column; gap: 2px; padding: 6px; border-radius: 10px; border: 1px solid var(--hero-rule); background: var(--hero-top); box-shadow: 0 10px 28px rgba(4, 10, 26, 0.45); }
+.menu-list a { padding: 10px 12px; border-radius: 7px; color: var(--hero-ink); text-decoration: none; font-size: 15px; font-weight: 500; }
+.menu-list a:hover { background: rgba(255, 255, 255, 0.08); }
+.menu-list a[aria-current="page"] { background: rgba(255, 255, 255, 0.14); }
+
+/* ---------- two views: the tracker and the widget concept ---------- */
+#concept { display: none; }
+body[data-view="widget"] #concept { display: grid; }
+body[data-view="widget"] .stakes, body[data-view="widget"] .stake-key, body[data-view="widget"] #app, body[data-view="widget"] #msg { display: none; }
+#concept { grid-template-columns: minmax(0, 1fr) minmax(0, 390px); gap: 28px 48px; align-items: start; }
+.concept-copy { display: flex; flex-direction: column; gap: 14px; max-width: 60ch; }
+.concept-copy h2 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 6vw, 52px); line-height: 1; text-transform: uppercase; letter-spacing: 0.01em; margin: 0; text-wrap: balance; }
+.concept-copy p { margin: 0; color: var(--ink-2); font-size: 16px; }
+.concept-copy ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
+.concept-copy li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: center; color: var(--ink); }
+.concept-copy li svg { display: block; }
+.phone { container-type: inline-size; width: 100%; max-width: 390px; justify-self: center; }
+.screen { font-size: 2.564cqw; position: relative; height: 69em; box-sizing: border-box; border: 0.9em solid var(--phone-bezel); border-radius: 5.4em; overflow: hidden; padding: 6em 1.7em 0; display: flex; flex-direction: column; align-items: center; gap: 2.2em;
+  background: linear-gradient(180deg, var(--phone-wall-1) 0%, var(--phone-wall-2) 100%); font-family: var(--body); }
+.wgt-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.6em; }
+.wgt { width: 33.8em; height: 15.8em; box-sizing: border-box; border-radius: 2.2em; padding: 1.2em 1.4em 1.1em; display: flex; flex-direction: column; gap: 0.6em; color: var(--hero-ink);
+  background: linear-gradient(180deg, var(--hero-top) 0%, var(--hero-mid) 130%); box-shadow: 0 1em 2.4em rgba(10, 22, 48, 0.28); }
+.wgt-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8em; }
+.wgt-head b { font-family: var(--display); font-weight: 700; font-size: 1.2em; letter-spacing: 0.14em; text-transform: uppercase; }
+.wgt-head span { font-size: 1.1em; color: var(--hero-ink-2); }
+.wgt-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6em; }
+.wgt-col { display: flex; flex-direction: column; align-items: center; gap: 0.3em; min-width: 0; }
+.wgt-chart { position: relative; width: 100%; height: 5.2em; border-bottom: 0.15em solid var(--hero-ink-2); }
+.wgt-bar { position: absolute; left: 50%; bottom: 0; width: 3em; margin-left: -1.5em; border-radius: 0.8em 0.8em 0 0; background: linear-gradient(90deg, var(--snow) 0 62%, var(--snow-shade) 62% 100%); }
+.wgt-avg { position: absolute; left: 0.9em; right: 0.9em; height: 0.3em; border-radius: 0.2em; background: var(--avg-mark); box-shadow: 0 0 0 0.15em var(--avg-case); }
+.wgt-nm { font-family: var(--display); font-weight: 600; font-size: 1.2em; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; line-height: 1.2; }
+.wgt-val { font-family: var(--display); font-weight: 700; font-size: 2.3em; line-height: 0.87; font-variant-numeric: tabular-nums; }
+.wgt-val small { font-size: 0.52em; font-weight: 600; color: var(--hero-ink-2); margin-left: 0.15em; }
+.wgt-pct { font-size: 1.1em; line-height: 1.1; color: var(--hero-ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wgt-name { font-size: 1.2em; font-weight: 500; color: #ffffff; text-shadow: 0 1px 2px rgba(10, 22, 48, 0.45); }
+.apps { width: 33.8em; display: grid; grid-template-columns: repeat(4, 6em); justify-content: space-between; row-gap: 3em; }
+.apps i, .dock i { display: block; height: 6em; border-radius: 1.4em; background: var(--phone-tile); }
+.dock { position: absolute; left: 1.4em; right: 1.4em; bottom: 2em; height: 9.2em; box-sizing: border-box; border-radius: 3em; background: rgba(255, 255, 255, 0.26); padding: 1.6em 2em; display: grid; grid-template-columns: repeat(4, 6em); justify-content: space-between; }
 
 /* ---------- ledger ---------- */
 main.wrap { padding-block: 26px 40px; }
@@ -183,6 +231,7 @@ footer a { color: inherit; }
   .tile:nth-child(2), .tile:nth-child(3) { border-bottom: 1px solid var(--line); }
   .tile .v { font-size: 38px; }
   .card { padding: 14px; }
+  #concept { grid-template-columns: minmax(0, 1fr); }
   .stake .val { font-size: 28px; }
   .stake .val small { font-size: 14px; }
   .stake .nm { font-size: 14px; letter-spacing: 0.02em; min-height: 2.2em; display: flex; align-items: center; }
@@ -207,10 +256,19 @@ footer a { color: inherit; }
 <header class="hero">
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="wrap">
+    <nav class="menu" id="menu" aria-label="Views">
+      <button type="button" class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu-list">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+      </button>
+      <div class="menu-list" id="menu-list" hidden>
+        <a href="#tracker" id="nav-tracker">Snowfall tracker</a>
+        <a href="#widget" id="nav-widget">Widget concept</a>
+      </div>
+    </nav>
     <div>
       <div class="eyebrow" id="asof">SNOTEL snow stations</div>
       <h1>Powder Ledger</h1>
-      <p class="lede">This winter's snowfall at eight resorts, set against each of the last ten seasons.</p>
+      <p class="lede" id="lede">This winter's snowfall at eight resorts, set against each of the last ten seasons.</p>
     </div>
     <div class="stakes" id="stakes" aria-label="Choose a resort"></div>
     <ul class="stake-key" id="stakekey" hidden>
@@ -222,6 +280,28 @@ footer a { color: inherit; }
 </header>
 
 <main class="wrap">
+  <section id="concept" aria-label="Widget concept">
+    <div class="concept-copy">
+      <h2>The season so far, on your home screen</h2>
+      <p>A concept for a phone widget: four resorts you pick, each showing this season's snowfall against its ten-season average for the date. One glance tells you who is ahead and who is behind.</p>
+      <ul>
+        <li><svg width="26" height="20" aria-hidden="true"><path d="M7 20V8a6 6 0 0 1 12 0v12z" fill="#f7fafe" stroke="#6b819f" stroke-width="1"/></svg>Snow column: snowfall so far this season</li>
+        <li><svg width="26" height="20" aria-hidden="true"><line x1="2" y1="10" x2="24" y2="10" stroke="#ff8a3d" stroke-width="3" stroke-linecap="round"/></svg>Orange line: the average by this date</li>
+        <li><svg width="26" height="20" aria-hidden="true"><path d="M13 4l7 12H6z" fill="currentColor"/></svg>Arrow and percent: ahead of or behind average</li>
+      </ul>
+      <p class="note">A mockup for discussion, drawn with this tracker's current numbers. It is not an installable widget.</p>
+    </div>
+    <div class="phone">
+      <div class="screen">
+        <div class="wgt-wrap">
+          <div class="wgt" id="wgt" role="group" aria-label="Powder Ledger widget"></div>
+          <div class="wgt-name" aria-hidden="true">Powder Ledger</div>
+        </div>
+        <div class="apps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="dock" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </section>
   <div class="msg" id="msg">Loading station readings…</div>
   <div id="app" hidden>
     <div class="pickerbar"><div class="picker" id="picker" aria-label="Resort"></div></div>
@@ -678,6 +758,49 @@ footer a { color: inherit; }
     if (window.IntersectionObserver) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; go(); }).observe(hero);
   }
 
+  /* ---------- views and menu ---------- */
+  var LEDES = { tracker: "This winter's snowfall at eight resorts, set against each of the last ten seasons.", widget: "A home-screen widget concept, drawn with today's numbers." };
+  function applyView() {
+    var v = location.hash === "#widget" ? "widget" : "tracker";
+    document.body.setAttribute("data-view", v);
+    $("#lede").textContent = LEDES[v];
+    $("#nav-tracker").toggleAttribute("aria-current", v === "tracker"); $("#nav-widget").toggleAttribute("aria-current", v === "widget");
+    if (v === "tracker") $("#nav-tracker").setAttribute("aria-current", "page"); else $("#nav-widget").setAttribute("aria-current", "page");
+    closeMenu();
+    if (DATA && v === "tracker") { renderChart(false); centerChip(); }
+  }
+  function closeMenu() { $("#menu-list").hidden = true; $("#menu-btn").setAttribute("aria-expanded", "false"); }
+  function bindMenu() {
+    var btn = $("#menu-btn"), list = $("#menu-list");
+    btn.addEventListener("click", function () { var open = list.hidden; list.hidden = !open; btn.setAttribute("aria-expanded", String(open)); });
+    $("#menu").addEventListener("keydown", function (e) { if (e.key === "Escape") { closeMenu(); btn.focus(); } });
+    document.addEventListener("click", function (e) { if (!$("#menu").contains(e.target)) closeMenu(); });
+    list.addEventListener("click", function (e) { if (e.target.closest("a")) { closeMenu(); window.scrollTo(0, 0); } });
+    window.addEventListener("hashchange", applyView);
+  }
+  function renderWidget() {
+    var box = $("#wgt"), picks = DATA.resorts.slice(0, 4), top = 1;
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    picks.forEach(function (r) { var D = derive(r); top = Math.max(top, D.cur.cum[D.idx], D.cum.avg[D.idx]); });
+    box.innerHTML = "";
+    var head = el("div", "wgt-head"); head.appendChild(el("b", "", "Powder Ledger"));
+    head.appendChild(el("span", "", "Season to date \u00B7 " + dayLabel(derive(picks[0]).idx))); box.appendChild(head);
+    var cols = el("div", "wgt-cols");
+    picks.forEach(function (r) {
+      var D = derive(r), v = D.cur.cum[D.idx], a = D.cum.avg[D.idx], name = r.name.split(" /")[0];
+      var c = el("div", "wgt-col"), chart = el("div", "wgt-chart");
+      chart.setAttribute("role", "img"); chart.setAttribute("aria-label", name + ": " + fmt(v) + " inches so far, average by now " + fmt(a) + " inches");
+      var bar = el("div", "wgt-bar"); bar.style.height = ((v / top) * 4.4).toFixed(2) + "em";
+      var avg = el("div", "wgt-avg"); avg.style.bottom = ((a / top) * 4.4).toFixed(2) + "em";
+      chart.appendChild(bar); chart.appendChild(avg); c.appendChild(chart);
+      c.appendChild(el("div", "wgt-nm", name));
+      var val = el("div", "wgt-val", fmt(v)); val.appendChild(el("small", "", "in")); c.appendChild(val);
+      c.appendChild(el("div", "wgt-pct", a > 0.5 ? (v >= a ? "\u25B2 " : "\u25BC ") + Math.round((v / a) * 100) + "% of avg" : "avg " + fmt(a) + " in"));
+      cols.appendChild(c);
+    });
+    box.appendChild(cols);
+  }
+
   /* ---------- boot ---------- */
   function start(data) {
     DATA = data;
@@ -686,7 +809,7 @@ footer a { color: inherit; }
     $("#asof").textContent = "SNOTEL station readings through " + d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
     $("#stations").textContent = DATA.resorts.map(function (r) { return r.name + " at " + r.station.name + " (" + r.station.elev.toLocaleString("en-US") + " ft)"; }).join("; ");
     $("#msg").hidden = true; $("#app").hidden = false;
-    renderStakes(); renderPicker(); bindChart(); renderResort(true);
+    renderStakes(); renderPicker(); bindChart(); renderResort(true); renderWidget();
     $("#m-cum").addEventListener("click", function () { setMetric("cum"); });
     $("#m-depth").addEventListener("click", function () { setMetric("depth"); });
     $("#z-full").addEventListener("click", function () { setZoom(false); });
@@ -706,6 +829,7 @@ footer a { color: inherit; }
     $("#m-cum").setAttribute("aria-pressed", String(k === "cum")); $("#m-depth").setAttribute("aria-pressed", String(k === "depth"));
     renderSeasons(); renderLegend(); renderChart(true);
   }
+  bindMenu(); applyView();
   try { sky(); } catch (e) {}
   fetch("data.json", { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
