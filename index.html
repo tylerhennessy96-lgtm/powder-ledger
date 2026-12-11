@@ -16,7 +16,7 @@
 <title>Powder Ledger</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
-/* Layout: a dusk-sky hero holding eight snow stakes (the resort picker), then one resort's
+/* Layout: a dusk-sky hero holding eight snow columns (the resort picker), then one resort's
    ledger below it: headline numbers, the season curve, and the season-by-season table. */
 :root {
   --bg: #edf1f6;
@@ -41,8 +41,8 @@
   --hero-rule: rgba(214, 226, 248, 0.22);
   --snow: #f7fafe;
   --snow-shade: #c9d8ee;
-  --stake-a: #ff8a3d;
-  --stake-b: #1b2238;
+  --avg-mark: #ff8a3d;
+  --avg-case: rgba(8, 16, 38, 0.6);
   --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   --body: "Barlow", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
@@ -229,9 +229,8 @@ footer a { color: inherit; }
     <div class="stakes" id="stakes" aria-label="Choose a resort"></div>
     <ul class="stake-key" id="stakekey" hidden>
       <li><svg width="16" height="12" aria-hidden="true"><rect x="1" y="2" width="14" height="10" rx="3" fill="#f7fafe"/></svg>Snowfall so far this season</li>
-      <li><svg width="18" height="12" aria-hidden="true"><line x1="0" y1="6" x2="18" y2="6" stroke="#f3f6fc" stroke-width="1.5" stroke-dasharray="3 3"/></svg>Ten-season average by this date</li>
+      <li><svg width="18" height="12" aria-hidden="true"><line x1="0" y1="6" x2="18" y2="6" stroke="#ff8a3d" stroke-width="2.5" stroke-linecap="round"/></svg>Ten-season average by this date</li>
       <li><svg width="10" height="14" aria-hidden="true"><path d="M2 1h6M5 1v12M2 13h6" stroke="#c2cde2" stroke-width="1.5" fill="none"/></svg>Lowest to highest by this date</li>
-      <li><svg width="8" height="14" aria-hidden="true"><rect x="1" y="0" width="6" height="7" fill="#ff8a3d"/><rect x="1" y="7" width="6" height="7" fill="#1b2238" stroke="#c2cde2" stroke-width=".5"/></svg><span id="bandkey">Each stake band is 1 ft</span></li>
     </ul>
   </div>
 </header>
@@ -320,20 +319,13 @@ footer a { color: inherit; }
   function stakeScale() {
     var top = 24;
     DATA.resorts.forEach(function (r) { var D = derive(r); top = Math.max(top, D.cur.cum[D.idx], D.cum.hi[D.idx]); });
-    var ft = Math.ceil(top / 12), band = ft <= 10 ? 1 : ft <= 20 ? 2 : 5;
-    ft = Math.ceil(ft / band) * band;
-    return { max: ft * 12, band: band };
+    return { max: Math.ceil(top / 12) * 12 };
   }
   function stakeSvg(D, sc) {
     var W = 116, H = 168, base = 156, top = 12, span = base - top;
     var y = function (v) { return base - (Math.min(v, sc.max) / sc.max) * span; };
     var v = D.cur.cum[D.idx], a = D.cum.avg[D.idx], lo = D.cum.lo[D.idx], hi = D.cum.hi[D.idx];
     var out = '<svg viewBox="0 0 ' + W + " " + H + '" aria-hidden="true">';
-    var nb = sc.max / 12 / sc.band, bh = span / nb;
-    for (var i = 0; i < nb; i++) {
-      out += '<rect x="55" y="' + (base - (i + 1) * bh).toFixed(1) + '" width="7" height="' + bh.toFixed(1) + '" fill="' + (i % 2 ? "var(--stake-b)" : "var(--stake-a)") + '"/>';
-    }
-    out += '<rect x="55" y="' + top + '" width="7" height="' + span + '" fill="none" stroke="var(--hero-ink-2)" stroke-width="0.6"/>';
     var yv = y(v), h = base - yv;
     if (h > 1) {
       var c = Math.min(7, h * 0.6);
@@ -343,8 +335,9 @@ footer a { color: inherit; }
     out += '<line x1="14" y1="' + base + '" x2="104" y2="' + base + '" stroke="var(--hero-ink-2)" stroke-width="1.5" stroke-linecap="round"/>';
     out += '<path d="M15 ' + y(hi).toFixed(1) + "h8M19 " + y(hi).toFixed(1) + "V" + y(lo).toFixed(1) + "M15 " + y(lo).toFixed(1) + 'h8" stroke="var(--hero-ink-2)" stroke-width="1.5" fill="none"/>';
     var ya = y(a);
-    out += '<line x1="27" y1="' + ya.toFixed(1) + '" x2="92" y2="' + ya.toFixed(1) + '" stroke="var(--hero-ink)" stroke-width="1.5" stroke-dasharray="3 3"/>';
-    out += '<text x="95" y="' + (ya + 3.5).toFixed(1) + '" font-size="10" font-family="Barlow, Arial, sans-serif" font-weight="600" fill="var(--hero-ink)">avg</text>';
+    out += '<line x1="24" y1="' + ya.toFixed(1) + '" x2="93" y2="' + ya.toFixed(1) + '" stroke="var(--avg-case)" stroke-width="5" stroke-linecap="round"/>';
+    out += '<line x1="24" y1="' + ya.toFixed(1) + '" x2="93" y2="' + ya.toFixed(1) + '" stroke="var(--avg-mark)" stroke-width="2.5" stroke-linecap="round"/>';
+    out += '<text x="97" y="' + (ya + 3.5).toFixed(1) + '" font-size="10" font-family="Barlow, Arial, sans-serif" font-weight="600" fill="var(--avg-mark)">avg</text>';
     return out + "</svg>";
   }
   function renderStakes() {
@@ -361,7 +354,6 @@ footer a { color: inherit; }
       b.addEventListener("click", function () { selectResort(i); });
       box.appendChild(b);
     });
-    $("#bandkey").textContent = "Each stake band is " + sc.band + " ft";
     $("#stakekey").hidden = false;
   }
 
