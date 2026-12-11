@@ -51,3 +51,9 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000/.
+
+## License
+
+The code is released under the MIT License; see `LICENSE`. The data files hold figures from
+their own sources (USDA NRCS SNOTEL, each resort's snow report, and Open-Meteo), which keep
+their own terms.
