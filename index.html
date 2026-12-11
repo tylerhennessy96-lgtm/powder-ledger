@@ -201,7 +201,9 @@ footer a { color: inherit; }
   .stake .val small { font-size: 14px; }
   .stake .nm { font-size: 14px; letter-spacing: 0.02em; min-height: 2.2em; display: flex; align-items: center; }
   .stake .vs { font-size: 11px; }
-  .stake .rep { font-size: 11px; }
+  .stake .rep { font-size: 11px; white-space: nowrap; }
+  .stake .rep .lbl { display: block; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .stake .rep b { font-size: 13px; }
   .reported { grid-template-columns: minmax(0, 1fr); }
   .rep-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rep-item { padding: 0 12px; }
@@ -366,12 +368,16 @@ footer a { color: inherit; }
   function updateStakeReps() {
     DATA.resorts.forEach(function (r, i) {
       var el = $("#rep-" + i), items = reportedItems(r); if (!el || !items.length) return;
-      var t = items.filter(function (it) { return !it.secondary && isNum(it.total); }).map(function (it) { return Math.round(it.total); });
+      var main = items.filter(function (it) { return !it.secondary; });
+      var t = main.filter(function (it) { return isNum(it.total); }).map(function (it) { return Math.round(it.total); });
+      var useBase = !t.length;
+      if (useBase) t = main.filter(function (it) { return isNum(it.base) && it.base > 0; }).map(function (it) { return Math.round(it.base); });
       var lo = Math.min.apply(null, t), hi = Math.max.apply(null, t);
-      el.textContent = "Resort ";
+      el.textContent = "";
+      var lbl = document.createElement("span"); lbl.className = "lbl"; lbl.textContent = t.length && useBase ? "Base " : "Resort "; el.appendChild(lbl);
       var b = document.createElement("b"); b.textContent = !t.length ? "\u2014" : lo === hi ? hi + "\u2033" : lo + "\u2013" + hi + "\u2033";
       el.appendChild(b); el.hidden = false;
-      el.title = t.length ? "Season total the resort reports" : "The resort has not published a season total";
+      el.title = !t.length ? "Nothing could be read from the resort's snow report" : useBase ? "Base depth the resort reports; it publishes no season total" : "Season total the resort reports";
     });
   }
   function renderReported() {
@@ -381,14 +387,16 @@ footer a { color: inherit; }
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
     var head = el("div", "rep-head");
     head.appendChild(el("h3", "", "What the resort reports"));
-    head.appendChild(el("p", "", "Season totals from the resort's own snow report. This tracker's station-based estimate for the same stretch is " + fmt(D.cur.cum[D.idx]) + " in."));
+    head.appendChild(el("p", "", "Figures from the resort's own snow report. Where a resort publishes no season total, its base depth is shown. This tracker's station-based season estimate is " + fmt(D.cur.cum[D.idx]) + " in."));
     var list = el("div", "rep-items");
     items.forEach(function (it) {
-      var c = el("div", "rep-item"), has = isNum(it.total);
+      var c = el("div", "rep-item"), has = isNum(it.total), hasBase = isNum(it.base) && it.base > 0;
       c.appendChild(el("div", "k", it.name));
-      var v = el("div", "v", has ? fmt(it.total) : "\u2014"); if (has) v.appendChild(el("small", "", "in")); c.appendChild(v);
-      var parts = [has ? "Season total" : it.auto ? "No season total published yet" : "Season total not available here"];
-      if (isNum(it.base) && it.base > 0) parts.push(fmt(it.base) + " in base");
+      var v = el("div", "v", has ? fmt(it.total) : hasBase ? fmt(it.base) : "\u2014"); if (has || hasBase) v.appendChild(el("small", "", "in")); c.appendChild(v);
+      var parts = [has ? "Season total" : hasBase ? "Base depth" : it.auto ? "Nothing reported yet" : "Not readable automatically"];
+      if (has && hasBase) parts.push(fmt(it.base) + " in base");
+      if (isNum(it.week)) parts.push(fmt(it.week) + " in over 7 days");
+      if (!has && hasBase) parts.push("no season total published");
       if (it.asOf && shortDate(it.asOf)) parts.push("reported " + shortDate(it.asOf));
       c.appendChild(el("div", "d", parts.join(" \u00B7 ")));
       if (typeof it.url === "string" && it.url.indexOf("https://") === 0) {

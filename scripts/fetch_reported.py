@@ -6,7 +6,8 @@ Usage: fetch_reported.py <out reported.json>
 Each mountain is read from the resort's own public snow-report page or the data
 feed that page loads. A mountain that cannot be read keeps its previous entry
 (with its old date), so one broken source never blanks the page or fails the run.
-Winter Park, Steamboat and resorts that publish no season total are listed with total = null.
+Winter Park, Steamboat and resorts that publish no season total are listed with total = null;
+the page then falls back to the resort's base depth and seven-day snowfall where it has them.
 """
 import datetime as dt
 import html
@@ -52,7 +53,8 @@ def day(s):
 
 def snowbird():
     r = json.loads(get("https://api.snowbird.com/api/v1/dor/drupal/snow-reports?sort=date&direction=desc"))[0]
-    return {"total": num((r.get("computed") or {}).get("total")), "base": num(r.get("base_depth")), "asOf": day(r.get("date"))}
+    c = r.get("computed") or {}
+    return {"total": num(c.get("total")), "week": num(c.get("7_day")), "base": num(r.get("base_depth")), "asOf": day(r.get("date"))}
 
 
 def alta():
@@ -63,7 +65,7 @@ def alta():
 
 def taos():
     s = json.loads(get("https://www.skitaos.com/api/conditions?season=winter"))["snowData"]
-    return {"total": num(s.get("seasonTotal")), "base": num(s.get("base")), "asOf": None}
+    return {"total": num(s.get("seasonTotal")), "week": num(s.get("last7Days")), "base": num(s.get("base")), "asOf": None}
 
 
 def jackson(where):
@@ -75,13 +77,14 @@ def jackson(where):
 def bigsky():
     j = json.loads(get("https://www.bigskyresort.com/api/reportpal?resortName=bs&useReportPal=true"))
     loc = j["currentConditions"]["resortLocations"]["location"][0]
-    return {"total": num(loc.get("snowSeasonTotal")), "base": num(loc.get("base")), "asOf": day(j.get("updated"))}
+    return {"total": num(loc.get("snowSeasonTotal")), "week": num(loc.get("snow7Days")), "base": num(loc.get("base")),
+            "asOf": day(j.get("updated"))}
 
 
 def aspen(mountain):
     j = json.loads(get("https://www.aspensnowmass.com/AspenSnowmass/SnowReport/Feed?mountain=" + mountain))
     season = next((v for k, v in j.items() if "season" in k.lower()), None)   # not published today
-    return {"total": num(season), "base": num(j.get("snowBase")), "asOf": day(j.get("lastUpdated"))}
+    return {"total": num(season), "week": num(j.get("snow7Days")), "base": num(j.get("snowBase")), "asOf": day(j.get("lastUpdated"))}
 
 
 def wolfcreek():
@@ -91,7 +94,9 @@ def wolfcreek():
     ytd = re.search(r"Snowfall YTD\|\s*([\d.]+)", t)
     base = re.search(r"Midway Snow Depth\|\s*([\d.]+)", t)
     upd = re.search(r"Updated:\s*\|\s*([A-Z][a-z]{2} \d{1,2}, \d{4})", t)
-    return {"total": num(ytd.group(1)), "base": num(base.group(1)) if base else None, "asOf": day(upd.group(1)) if upd else None}
+    week = re.search(r"7 days\|\s*([\d.]+)", t)
+    return {"total": num(ytd.group(1)), "week": num(week.group(1)) if week else None,
+            "base": num(base.group(1)) if base else None, "asOf": day(upd.group(1)) if upd else None}
 
 
 # resort id -> mountains shown for it: (name, link people can open, reader or None[, secondary plot])
@@ -126,7 +131,7 @@ def main(out_path):
     for rid, mountains in SOURCES.items():
         items = []
         for i, (name, url, reader, *rest) in enumerate(mountains):
-            item = {"name": name, "url": url, "total": None, "base": None, "asOf": None, "auto": reader is not None,
+            item = {"name": name, "url": url, "total": None, "week": None, "base": None, "asOf": None, "auto": reader is not None,
                     "secondary": bool(rest and rest[0])}
             if reader:
                 try:
@@ -137,7 +142,7 @@ def main(out_path):
                     failed.append(f"{name}: {type(e).__name__}: {e}")
                     prev = (old.get(rid) or [])
                     if i < len(prev) and prev[i].get("name") == name:
-                        item.update({k: prev[i].get(k) for k in ("total", "base", "asOf")})
+                        item.update({k: prev[i].get(k) for k in ("total", "week", "base", "asOf")})
             items.append(item)
             print(f'{name:28s} total={item["total"]} base={item["base"]} asOf={item["asOf"]}')
         resorts[rid] = items
