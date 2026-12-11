@@ -115,20 +115,23 @@ body[data-view="widget"] .stakes, body[data-view="widget"] .stake-key, body[data
 .screen { font-size: 2.564cqw; position: relative; height: 69em; box-sizing: border-box; border: 0.9em solid var(--phone-bezel); border-radius: 5.4em; overflow: hidden; padding: 6em 1.7em 0; display: flex; flex-direction: column; align-items: center; gap: 2.2em;
   background: linear-gradient(180deg, var(--phone-wall-1) 0%, var(--phone-wall-2) 100%); font-family: var(--body); }
 .wgt-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.6em; }
-.wgt { width: 33.8em; height: 15.8em; box-sizing: border-box; border-radius: 2.2em; padding: 1.2em 1.4em 1.1em; display: flex; flex-direction: column; gap: 0.6em; color: var(--hero-ink);
+.wgt { width: 33.8em; height: 15.8em; box-sizing: border-box; border-radius: 2.2em; padding: 1.2em 1.4em 1.1em; display: flex; flex-direction: column; gap: 0.5em; color: var(--hero-ink);
   background: linear-gradient(180deg, var(--hero-top) 0%, var(--hero-mid) 130%); box-shadow: 0 1em 2.4em rgba(10, 22, 48, 0.28); }
 .wgt-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8em; }
 .wgt-head b { font-family: var(--display); font-weight: 700; font-size: 1.2em; letter-spacing: 0.14em; text-transform: uppercase; }
 .wgt-head span { font-size: 1.1em; color: var(--hero-ink-2); }
 .wgt-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6em; }
-.wgt-col { display: flex; flex-direction: column; align-items: center; gap: 0.3em; min-width: 0; }
-.wgt-chart { position: relative; width: 100%; height: 5.2em; border-bottom: 0.15em solid var(--hero-ink-2); }
+.wgt-col { display: flex; flex-direction: column; align-items: center; gap: 0.2em; min-width: 0; }
+.wgt-chart { position: relative; width: 100%; height: 4.2em; border-bottom: 0.15em solid var(--hero-ink-2); }
+.wgt-cap { position: absolute; left: 50%; bottom: 0; width: 3em; margin-left: -1.5em; box-sizing: border-box; border-radius: 0.8em 0.8em 0 0; border: 0.12em dashed var(--hero-ink); border-bottom: 0;
+  background: repeating-linear-gradient(45deg, rgba(243, 246, 252, 0.6) 0 0.2em, transparent 0.2em 0.5em); }
 .wgt-bar { position: absolute; left: 50%; bottom: 0; width: 3em; margin-left: -1.5em; border-radius: 0.8em 0.8em 0 0; background: linear-gradient(90deg, var(--snow) 0 62%, var(--snow-shade) 62% 100%); }
 .wgt-avg { position: absolute; left: 0.9em; right: 0.9em; height: 0.3em; border-radius: 0.2em; background: var(--avg-mark); box-shadow: 0 0 0 0.15em var(--avg-case); }
 .wgt-nm { font-family: var(--display); font-weight: 600; font-size: 1.2em; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; line-height: 1.2; }
 .wgt-val { font-family: var(--display); font-weight: 700; font-size: 2.3em; line-height: 0.87; font-variant-numeric: tabular-nums; }
 .wgt-val small { font-size: 0.52em; font-weight: 600; color: var(--hero-ink-2); margin-left: 0.15em; }
 .wgt-pct { font-size: 1.1em; line-height: 1.1; color: var(--hero-ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wgt-pct b { color: var(--hero-ink); font-weight: 600; }
 .wgt-name { font-size: 1.2em; font-weight: 500; color: #ffffff; text-shadow: 0 1px 2px rgba(10, 22, 48, 0.45); }
 .apps { width: 33.8em; display: grid; grid-template-columns: repeat(4, 6em); justify-content: space-between; row-gap: 3em; }
 .apps i, .dock i { display: block; height: 6em; border-radius: 1.4em; background: var(--phone-tile); }
@@ -273,6 +276,7 @@ footer a { color: inherit; }
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
   <pattern id="fc-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="1" y1="0" x2="1" y2="6" stroke="#f3f6fc" stroke-width="2" stroke-opacity="0.6"/></pattern>
+  <pattern id="fc-hatch-dark" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="1" y1="0" x2="1" y2="6" stroke="#6b819f" stroke-width="2"/></pattern>
 </defs></svg>
 <header class="hero">
   <canvas id="sky" aria-hidden="true"></canvas>
@@ -305,11 +309,12 @@ footer a { color: inherit; }
   <section id="concept" aria-label="Widget concept">
     <div class="concept-copy">
       <h2>The season so far, on your home screen</h2>
-      <p>A concept for a phone widget: four resorts you pick, each showing this season's snowfall against its ten-season average for the date. One glance tells you who is ahead and who is behind.</p>
+      <p>A concept for a phone widget: four resorts you pick, each showing this season's snowfall against its ten-season average for the date, with the snow forecast for the week ahead stacked on top. One glance tells you who is ahead, who is behind and who is about to get more.</p>
       <ul>
         <li><svg width="26" height="20" aria-hidden="true"><path d="M7 20V8a6 6 0 0 1 12 0v12z" fill="#f7fafe" stroke="#6b819f" stroke-width="1"/></svg>Snow column: snowfall so far this season</li>
         <li><svg width="26" height="20" aria-hidden="true"><line x1="2" y1="10" x2="24" y2="10" stroke="#ff8a3d" stroke-width="3" stroke-linecap="round"/></svg>Orange line: the average by this date</li>
         <li><svg width="26" height="20" aria-hidden="true"><path d="M13 4l7 12H6z" fill="currentColor"/></svg>Arrow and percent: ahead of or behind average</li>
+        <li id="wgt-fckey"><svg width="26" height="20" aria-hidden="true"><path d="M7 20V8a6 6 0 0 1 12 0v12" fill="url(#fc-hatch-dark)" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2.5"/></svg>Hatched cap: forecast snow in the next 7 days</li>
       </ul>
       <p class="note">A mockup for discussion, drawn with this tracker's current numbers. It is not an installable widget.</p>
     </div>
@@ -841,7 +846,8 @@ footer a { color: inherit; }
   function renderWidget() {
     var box = $("#wgt"), picks = DATA.resorts.slice(0, 4), top = 1;
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-    picks.forEach(function (r) { var D = derive(r); top = Math.max(top, D.cur.cum[D.idx], D.cum.avg[D.idx]); });
+    picks.forEach(function (r) { var D = derive(r), f = forecastFor(r); top = Math.max(top, D.cur.cum[D.idx] + (f ? f.total : 0), D.cum.avg[D.idx]); });
+    $("#wgt-fckey").hidden = !FORECAST;
     box.innerHTML = "";
     var head = el("div", "wgt-head"); head.appendChild(el("b", "", "Powder Ledger"));
     head.appendChild(el("span", "", "Season to date \u00B7 " + dayLabel(derive(picks[0]).idx))); box.appendChild(head);
@@ -850,12 +856,16 @@ footer a { color: inherit; }
       var D = derive(r), v = D.cur.cum[D.idx], a = D.cum.avg[D.idx], name = r.name.split(" /")[0];
       var c = el("div", "wgt-col"), chart = el("div", "wgt-chart");
       chart.setAttribute("role", "img"); chart.setAttribute("aria-label", name + ": " + fmt(v) + " inches so far, average by now " + fmt(a) + " inches");
-      var bar = el("div", "wgt-bar"); bar.style.height = ((v / top) * 4.4).toFixed(2) + "em";
-      var avg = el("div", "wgt-avg"); avg.style.bottom = ((a / top) * 4.4).toFixed(2) + "em";
+      var f = forecastFor(r);
+      if (f && f.total >= 0.5) { var cap = el("div", "wgt-cap"); cap.style.height = (((v + f.total) / top) * 3.7).toFixed(2) + "em"; chart.appendChild(cap); }
+      var bar = el("div", "wgt-bar"); bar.style.height = ((v / top) * 3.7).toFixed(2) + "em";
+      var avg = el("div", "wgt-avg"); avg.style.bottom = ((a / top) * 3.7).toFixed(2) + "em";
       chart.appendChild(bar); chart.appendChild(avg); c.appendChild(chart);
+      if (f) chart.setAttribute("aria-label", chart.getAttribute("aria-label") + ", " + fmt(f.total) + " inches forecast in the next 7 days");
       c.appendChild(el("div", "wgt-nm", name));
       var val = el("div", "wgt-val", fmt(v)); val.appendChild(el("small", "", "in")); c.appendChild(val);
       c.appendChild(el("div", "wgt-pct", a > 0.5 ? (v >= a ? "\u25B2 " : "\u25BC ") + Math.round((v / a) * 100) + "% of avg" : "avg " + fmt(a) + " in"));
+      if (f) { var fl = el("div", "wgt-pct"); fl.appendChild(el("b", "", "+" + fmt(f.total) + "\u2033")); fl.appendChild(document.createTextNode(" in 7 days")); c.appendChild(fl); }
       cols.appendChild(c);
     });
     box.appendChild(cols);
