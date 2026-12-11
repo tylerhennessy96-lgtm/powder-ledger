@@ -13,6 +13,7 @@ against each of the last ten seasons, their average, and the biggest and leanest
 - `scripts/build_data.py` — turns the raw readings into `data.json`; the resort-to-station list lives here.
 - `reported.json` — the season total each resort reports on its own snow report, where it publishes one.
 - `scripts/fetch_reported.py` — reads those resort reports and rebuilds `reported.json`.
+- `scripts/read_rendered.js` — opens a snow report in a headless browser and reads the figures it displays; used for Winter Park and Steamboat.
 - `scripts/build_site.sh` — rebuilds `index.html` after a change to `artifact.html`.
 
 ## Data
@@ -23,8 +24,9 @@ day's rise in snow depth, so totals run well below resort-reported figures.
 A season is October 1 to May 31.
 
 Resort-reported totals come from each resort's own snow report or the public feed behind it
-(Snowbird, Alta, Taos, Jackson Hole, Big Sky, Aspen Snowmass, Wolf Creek). Winter Park and Steamboat are linked
-but not read automatically, and a resort that has not published a season total shows a dash.
+(Snowbird, Alta, Taos, Jackson Hole, Big Sky, Aspen Snowmass, Wolf Creek). Winter Park and Steamboat show their
+figures only after the page loads, so those two are read through a headless browser (Playwright).
+A resort that publishes no season total shows its base depth instead.
 
 ## Refresh the data
 

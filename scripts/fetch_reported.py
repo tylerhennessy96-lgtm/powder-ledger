@@ -6,13 +6,16 @@ Usage: fetch_reported.py <out reported.json>
 Each mountain is read from the resort's own public snow-report page or the data
 feed that page loads. A mountain that cannot be read keeps its previous entry
 (with its old date), so one broken source never blanks the page or fails the run.
-Winter Park, Steamboat and resorts that publish no season total are listed with total = null;
-the page then falls back to the resort's base depth and seven-day snowfall where it has them.
+Winter Park and Steamboat fill their figures in after the page loads, so those two are read
+through a headless browser (scripts/read_rendered.js). A resort that publishes no season total
+is listed with total = null; the page then falls back to its base depth and seven-day snowfall.
 """
 import datetime as dt
 import html
 import json
+import os
 import re
+import subprocess
 import sys
 import urllib.request
 
@@ -49,6 +52,16 @@ def day(s):
         except ValueError:
             return None
     return None
+
+
+def rendered(url):
+    """Read the figures a page only shows after loading, through a headless browser."""
+    script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "read_rendered.js")
+    out = subprocess.run(["node", script, url], capture_output=True, text=True, timeout=150)
+    if out.returncode != 0:
+        raise RuntimeError(out.stderr.strip()[-200:] or "browser read failed")
+    j = json.loads(out.stdout)
+    return {"total": num(j.get("total")), "base": num(j.get("base")), "asOf": None}
 
 
 def snowbird():
@@ -101,7 +114,8 @@ def wolfcreek():
 
 # resort id -> mountains shown for it: (name, link people can open, reader or None[, secondary plot])
 SOURCES = {
-    "winter-park": [("Winter Park", "https://www.winterparkresort.com/the-mountain/mountain-report", None)],
+    "winter-park": [("Winter Park", "https://www.winterparkresort.com/the-mountain/mountain-report",
+                     lambda: rendered("https://www.winterparkresort.com/the-mountain/mountain-report"))],
     "aspen-snowmass": [
         ("Aspen Mountain", "https://www.aspensnowmass.com/four-mountains/snow-report", lambda: aspen("AspenMountain")),
         ("Snowmass", "https://www.aspensnowmass.com/four-mountains/snow-report", lambda: aspen("Snowmass")),
@@ -117,7 +131,8 @@ SOURCES = {
     ],
     "big-sky": [("Big Sky", "https://www.bigskyresort.com/snow-report", bigsky)],
     "wolf-creek": [("Wolf Creek", "https://wolfcreekski.com/snow-report/", wolfcreek)],
-    "steamboat": [("Steamboat", "https://www.steamboat.com/the-mountain/mountain-report", None)],
+    "steamboat": [("Steamboat mid-mountain", "https://www.steamboat.com/the-mountain/mountain-report",
+                   lambda: rendered("https://www.steamboat.com/the-mountain/mountain-report"))],
 }
 
 

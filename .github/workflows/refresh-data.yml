@@ -31,8 +31,13 @@ jobs:
           assert 0 <= age <= 3, f"data is {age} days old"
           print("through", d["through"])
           PY
+      - name: Install the browser driver for the two resorts read from a rendered page
+        continue-on-error: true
+        run: npm install --no-save --no-package-lock playwright-core
       - name: Read each resort's reported season total
         continue-on-error: true
+        env:
+          PW_CHANNEL: chrome
         run: python3 scripts/fetch_reported.py reported.json
       - name: Commit the data files if they changed
         run: |

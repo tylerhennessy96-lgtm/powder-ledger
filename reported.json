@@ -5,11 +5,11 @@
    {
     "name": "Winter Park",
     "url": "https://www.winterparkresort.com/the-mountain/mountain-report",
-    "total": null,
+    "total": 52.0,
     "week": null,
-    "base": null,
-    "asOf": null,
-    "auto": false,
+    "base": 18.0,
+    "asOf": "2026-12-11",
+    "auto": true,
     "secondary": false
    }
   ],
@@ -117,13 +117,13 @@
   ],
   "steamboat": [
    {
-    "name": "Steamboat",
+    "name": "Steamboat mid-mountain",
     "url": "https://www.steamboat.com/the-mountain/mountain-report",
-    "total": null,
+    "total": 23.0,
     "week": null,
-    "base": null,
-    "asOf": null,
-    "auto": false,
+    "base": 14.0,
+    "asOf": "2026-12-11",
+    "auto": true,
     "secondary": false
    }
   ]
