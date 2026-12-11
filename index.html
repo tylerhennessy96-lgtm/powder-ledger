@@ -118,14 +118,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #concept { display: none; }
 body[data-view="widget"] #concept { display: grid; }
 body[data-view="widget"] .stakes, body[data-view="widget"] .stake-key, body[data-view="widget"] #app, body[data-view="widget"] #msg { display: none; }
-#concept { grid-template-columns: minmax(0, 1fr) minmax(0, 390px); gap: 28px 48px; align-items: start; }
+#concept { grid-template-columns: minmax(260px, 1fr) minmax(0, 520px); gap: 28px 48px; align-items: start; }
 .concept-copy { display: flex; flex-direction: column; gap: 14px; max-width: 60ch; }
 .concept-copy h2 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 6vw, 52px); line-height: 1; text-transform: uppercase; letter-spacing: 0.01em; margin: 0; text-wrap: balance; }
 .concept-copy p { margin: 0; color: var(--ink-2); font-size: 16px; }
 .concept-copy ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
 .concept-copy li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: center; color: var(--ink); }
 .concept-copy li svg { display: block; }
-.phone { container-type: inline-size; width: 100%; max-width: 390px; justify-self: center; }
+.phone { container-type: inline-size; width: 100%; max-width: 520px; justify-self: center; }
 .screen { font-size: 2.564cqw; position: relative; height: 69em; box-sizing: border-box; border: 0.9em solid var(--phone-bezel); border-radius: 5.4em; overflow: hidden; padding: 6em 1.7em 0; display: flex; flex-direction: column; align-items: center; gap: 2.2em;
   background: linear-gradient(180deg, var(--phone-wall-1) 0%, var(--phone-wall-2) 100%); font-family: var(--body); }
 .wgt-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.6em; }
@@ -264,6 +264,7 @@ footer a { color: inherit; }
   .tile .v { font-size: 38px; }
   .card { padding: 14px; }
   #concept { grid-template-columns: minmax(0, 1fr); }
+  .phone { max-width: 390px; }
   .stake .val { font-size: 28px; }
   .stake .val small { font-size: 14px; }
   .stake .nm { font-size: 14px; letter-spacing: 0.02em; min-height: 2.2em; display: flex; align-items: center; }
