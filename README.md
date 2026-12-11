@@ -13,6 +13,8 @@ against each of the last ten seasons, their average, and the biggest and leanest
 - `scripts/build_data.py` — turns the raw readings into `data.json`; the resort-to-station list lives here.
 - `reported.json` — the season total each resort reports on its own snow report, where it publishes one.
 - `scripts/fetch_reported.py` — reads those resort reports and rebuilds `reported.json`.
+- `forecast.json` — forecast new snowfall for the next seven days at each resort, from Open-Meteo.
+- `scripts/fetch_forecast.py` — fetches that forecast in one request and rebuilds `forecast.json`.
 - `scripts/read_rendered.js` — opens a snow report in a headless browser and reads the figures it displays; used for Winter Park and Steamboat.
 - `scripts/build_site.sh` — rebuilds `index.html` after a change to `artifact.html`.
 

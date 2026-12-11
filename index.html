@@ -94,6 +94,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .stake .val { font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
 .stake .val small { font-size: 16px; font-weight: 600; margin-left: 2px; color: var(--hero-ink-2); }
 .stake .vs { font-size: 12px; color: var(--hero-ink-2); font-variant-numeric: tabular-nums; }
+.stake .fc { font-size: 12px; color: var(--hero-ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stake .fc b { color: var(--hero-ink); font-weight: 600; }
 .stake .rep { font-size: 12px; color: var(--hero-ink-2); font-variant-numeric: tabular-nums; align-self: stretch; border-top: 1px solid var(--hero-rule); margin-top: 6px; padding-top: 5px; }
 .stake .rep b { color: var(--hero-ink); font-weight: 600; }
 .stake .snowfill { transform-origin: 50% 100%; transform-box: fill-box; animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
@@ -181,6 +183,19 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .rep-item .v small { font-size: 0.45em; font-weight: 600; color: var(--ink-2); margin-left: 3px; }
 .rep-item .d { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .rep-item a { font-size: 13px; color: var(--ink); text-underline-offset: 2px; }
+.forecast { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 14px 28px; align-items: start; }
+.forecast h3 { font-family: var(--display); font-weight: 600; font-size: 22px; text-transform: uppercase; letter-spacing: 0.03em; margin: 0 0 2px; line-height: 1.1; }
+.forecast .fc-total { font-family: var(--display); font-weight: 700; font-size: 36px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.forecast .fc-total small { font-size: 0.45em; font-weight: 600; color: var(--ink-2); margin-left: 3px; }
+.forecast p { margin: 0; color: var(--ink-2); font-size: 13px; }
+.fc-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; border-left: 1px solid var(--line); padding-left: 16px; }
+.fc-day { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.fc-day .n { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.fc-day .n.zero { color: var(--ink-3); font-weight: 400; }
+.fc-day .track { width: 100%; height: 72px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid var(--ink-3); }
+.fc-day .bar { width: min(34px, 80%); border: 1.5px solid var(--accent); border-bottom: 0; border-radius: 5px 5px 0 0; box-sizing: border-box;
+  background: repeating-linear-gradient(45deg, var(--accent) 0 2.5px, transparent 2.5px 6px); }
+.fc-day .d { font-size: 12px; color: var(--ink-2); white-space: nowrap; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; min-width: 0; }
 .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 12px; }
 .card h3 { font-family: var(--display); font-weight: 600; font-size: 24px; text-transform: uppercase; letter-spacing: 0.03em; margin: 0; line-height: 1.1; }
@@ -250,7 +265,10 @@ footer a { color: inherit; }
   .stake .val small { font-size: 14px; }
   .stake .nm { font-size: 14px; letter-spacing: 0.02em; min-height: 2.2em; display: flex; align-items: center; }
   .stake .vs { font-size: 11px; }
+  .stake .fc { font-size: 11px; }
   .stake .rep { font-size: 11px; white-space: nowrap; }
+  .forecast { grid-template-columns: minmax(0, 1fr); }
+  .fc-days { border-left: 0; padding-left: 0; }
   .stake .rep .lbl { display: block; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
   .stake .rep b { font-size: 13px; }
   .reported { grid-template-columns: minmax(0, 1fr); }
@@ -267,6 +285,9 @@ footer a { color: inherit; }
 }
 </style>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <pattern id="fc-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="1" y1="0" x2="1" y2="6" stroke="#f3f6fc" stroke-width="2" stroke-opacity="0.6"/></pattern>
+</defs></svg>
 <header class="hero">
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="wrap">
@@ -289,6 +310,7 @@ footer a { color: inherit; }
       <li><svg width="16" height="12" aria-hidden="true"><rect x="1" y="2" width="14" height="10" rx="3" fill="#f7fafe"/></svg>Snowfall so far this season</li>
       <li><svg width="18" height="12" aria-hidden="true"><line x1="0" y1="6" x2="18" y2="6" stroke="#ff8a3d" stroke-width="2.5" stroke-linecap="round"/></svg>Ten-season average by this date</li>
       <li><svg width="10" height="14" aria-hidden="true"><path d="M2 1h6M5 1v12M2 13h6" stroke="#c2cde2" stroke-width="1.5" fill="none"/></svg>Lowest to highest by this date</li>
+      <li id="fckey" hidden><svg width="16" height="14" aria-hidden="true"><rect x="1" y="1" width="14" height="12" rx="3" fill="url(#fc-hatch)" stroke="#f3f6fc" stroke-width="1" stroke-dasharray="3 2.5"/></svg>Forecast snow, next 7 days</li>
     </ul>
   </div>
 </header>
@@ -321,6 +343,7 @@ footer a { color: inherit; }
     <div class="pickerbar"><div class="picker" id="picker" aria-label="Resort"></div></div>
     <div class="resort-head"><h2 id="rname"></h2><p id="rmeta"></p></div>
     <section class="tiles" id="tiles" aria-label="Season summary"></section>
+    <section class="forecast" id="forecast" aria-label="Seven-day snowfall forecast" hidden></section>
     <section class="reported" id="reported" aria-label="Resort-reported snowfall" hidden></section>
 
     <section class="card">
@@ -353,6 +376,7 @@ footer a { color: inherit; }
       <p><strong>Where the numbers come from.</strong> Daily readings from USDA NRCS SNOTEL stations at or near each resort: <span id="stations"></span>. A season runs October 1 to May 31.</p>
       <p>Snowfall is estimated by adding up each day's rise on the station's snow-depth sensor. Snow settles between readings, so these totals run lower than the figures resorts report from their own snow stakes. They are consistent from year to year, which is what makes the comparisons fair.</p>
       <p>Resort-reported totals are read from each resort's own snow report, where the resort publishes one. Resorts measure fresh snow on the upper mountain, which is the main reason their totals run higher.</p>
+      <p>The seven-day forecast is new snowfall at a point on each resort's upper mountain, from <a href="https://open-meteo.com/">Open-Meteo</a>. It is fresh snow, so it is shown separately and never added to the season totals.</p>
       <p><a href="https://www.nrcs.usda.gov/resources/data-and-reports/snow-and-water-interactive-map">NRCS snow and water data</a></p>
     </footer>
   </div>
@@ -365,7 +389,7 @@ footer a { color: inherit; }
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var MONTHS = [["Oct", 31], ["Nov", 30], ["Dec", 31], ["Jan", 31], ["Feb", 28], ["Mar", 31], ["Apr", 30], ["May", 31]];
   var PICK_COLORS = ["var(--s4)", "var(--s5)", "var(--s6)"];
-  var DATA = null, REPORTED = null;
+  var DATA = null, REPORTED = null, FORECAST = null;
   var state = { resort: 0, metric: "cum", showAvg: true, showBand: true, showMax: true, showMin: true, picks: [], hover: null, zoom: false };
   try { var saved = JSON.parse(localStorage.getItem("powder-ledger") || "null"); if (saved && typeof saved.resort === "number") state.resort = saved.resort; } catch (e) {}
 
@@ -375,6 +399,15 @@ footer a { color: inherit; }
   function shortDate(iso) { var d = new Date(String(iso) + "T12:00:00"); return isNaN(d) ? "" : d.toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
   function reportedItems(r) { var x = REPORTED && REPORTED.resorts && REPORTED.resorts[r.id]; return Array.isArray(x) ? x : []; }
   function isNum(v) { return typeof v === "number" && isFinite(v); }
+  function forecastFor(r) {
+    var f = FORECAST && FORECAST.resorts && FORECAST.resorts[r.id];
+    return f && Array.isArray(f.days) && f.days.length && isNum(f.total) ? f : null;
+  }
+  function usableForecast(j) {   // ignore a forecast that has gone stale
+    if (!j || !j.resorts || !j.fetched) return null;
+    var age = (Date.now() - new Date(j.fetched + "T12:00:00Z").getTime()) / 864e5;
+    return age >= -1 && age <= 2.5 ? j : null;
+  }
   function shortSeason(s) { return "’" + s.slice(2, 4) + "–" + s.slice(5); }
 
   function derive(r) {
@@ -398,18 +431,22 @@ footer a { color: inherit; }
   /* ---------- hero stakes ---------- */
   function stakeScale() {
     var top = 24;
-    DATA.resorts.forEach(function (r) { var D = derive(r); top = Math.max(top, D.cur.cum[D.idx], D.cum.hi[D.idx]); });
+    DATA.resorts.forEach(function (r) { var D = derive(r), f = forecastFor(r); top = Math.max(top, D.cur.cum[D.idx] + (f ? f.total : 0), D.cum.hi[D.idx]); });
     return { max: Math.ceil(top / 12) * 12 };
   }
-  function stakeSvg(D, sc) {
+  function stakeSvg(D, sc, fc) {
     var W = 116, H = 168, base = 156, top = 12, span = base - top;
     var y = function (v) { return base - (Math.min(v, sc.max) / sc.max) * span; };
     var v = D.cur.cum[D.idx], a = D.cum.avg[D.idx], lo = D.cum.lo[D.idx], hi = D.cum.hi[D.idx];
     var out = '<svg viewBox="0 0 ' + W + " " + H + '" aria-hidden="true">';
     var yv = y(v), h = base - yv;
+    if (fc && fc.total >= 0.5) {   // forecast cap: a hatched ghost column up to today's total plus the forecast
+      var yf = y(v + fc.total), cf = Math.min(7, (base - yf) * 0.6);
+      out += '<path d="M30 ' + base + "V" + (yf + cf).toFixed(1) + "Q30 " + yf.toFixed(1) + " 39 " + (yf - cf * 0.25).toFixed(1) + "Q58.5 " + (yf - cf * 1.1).toFixed(1) + " 78 " + (yf - cf * 0.25).toFixed(1) + "Q87 " + yf.toFixed(1) + " 87 " + (yf + cf).toFixed(1) + "V" + base + 'Z" fill="url(#fc-hatch)" stroke="var(--hero-ink)" stroke-width="1.2" stroke-dasharray="3 2.5"/>';
+    }
     if (h > 1) {
       var c = Math.min(7, h * 0.6);
-      out += '<g class="snowfill"><path d="M30 ' + base + "V" + (yv + c).toFixed(1) + "Q30 " + yv.toFixed(1) + " 39 " + (yv - c * 0.25).toFixed(1) + "Q58.5 " + (yv - c * 1.1).toFixed(1) + " 78 " + (yv - c * 0.25).toFixed(1) + "Q87 " + yv.toFixed(1) + " 87 " + (yv + c).toFixed(1) + "V" + base + 'Z" fill="var(--snow)"/>' +
+      out += '<g class="snowfill"><path d="M30 ' + base + "V" + (yv + c).toFixed(1) + "Q30 " + yv.toFixed(1) + " 39 " + (yv - c * 0.25).toFixed(1) + "Q58.5 " + (yv - c * 1.1).toFixed(1) + " 78 " + (yv - c * 0.25).toFixed(1) + "Q87 " + yv.toFixed(1) + " 87 " + (yv + c).toFixed(1) + "V" + base + 'Z" fill="var(--snow)" stroke="var(--snow)" stroke-width="1.6" stroke-linejoin="round"/>' +
         '<path d="M68 ' + base + "V" + (yv + c * 0.4).toFixed(1) + "Q80 " + (yv - c * 0.2).toFixed(1) + " 87 " + (yv + c).toFixed(1) + "V" + base + 'Z" fill="var(--snow-shade)" opacity="0.55"/></g>';
     }
     out += '<line x1="14" y1="' + base + '" x2="104" y2="' + base + '" stroke="var(--hero-ink-2)" stroke-width="1.5" stroke-linecap="round"/>';
@@ -429,12 +466,14 @@ footer a { color: inherit; }
       b.type = "button"; b.className = "stake"; b.id = "stake-" + i;
       b.setAttribute("aria-pressed", String(i === state.resort));
       var vs = a > 0.5 ? (v >= a ? "▲ " : "▼ ") + Math.round((v / a) * 100) + "% of avg" : "avg " + fmt(a) + "″";
-      b.innerHTML = stakeSvg(D, sc) + '<span class="nm">' + esc(r.name) + '</span><span class="val">' + fmt(v) + "<small>in</small></span>" + '<span class="vs">' + vs + '</span><span class="rep" id="rep-' + i + '" hidden></span>';
+      var f = forecastFor(r);
+      b.innerHTML = stakeSvg(D, sc, f) + '<span class="nm">' + esc(r.name) + '</span><span class="val">' + fmt(v) + "<small>in</small></span>" + '<span class="vs">' + vs + "</span>" +
+        (f ? '<span class="fc"><b>+' + fmt(f.total) + "\u2033</b> in 7 days</span>" : "") + '<span class="rep" id="rep-' + i + '" hidden></span>';
       b.setAttribute("aria-label", r.name + ": " + fmt(v) + " inches so far, average by now " + fmt(a) + " inches");
       b.addEventListener("click", function () { selectResort(i); });
       box.appendChild(b);
     });
-    $("#stakekey").hidden = false;
+    $("#stakekey").hidden = false; $("#fckey").hidden = !FORECAST;
   }
 
   function updateStakeReps() {
@@ -451,6 +490,27 @@ footer a { color: inherit; }
       el.appendChild(b); el.hidden = false;
       el.title = !t.length ? "Nothing could be read from the resort's snow report" : useBase ? "Base depth the resort reports; it publishes no season total" : "Season total the resort reports";
     });
+  }
+  function renderForecast() {
+    var box = $("#forecast"), r = DATA.resorts[state.resort], f = forecastFor(r);
+    if (!f) { box.hidden = true; return; }
+    box.innerHTML = ""; box.hidden = false;
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    var head = el("div", "");
+    head.appendChild(el("h3", "", "Next 7 days"));
+    var tot = el("div", "fc-total", fmt(f.total)); tot.appendChild(el("small", "", "in forecast")); head.appendChild(tot);
+    head.appendChild(el("p", "", "New snow at " + (isNum(f.elevFt) ? f.elevFt.toLocaleString("en-US") + " ft" : "the upper mountain") + ". Fresh snowfall, not part of the season total above."));
+    var days = el("div", "fc-days"), top = 4, today = new Date(); today = today.getFullYear() + "-" + ("0" + (today.getMonth() + 1)).slice(-2) + "-" + ("0" + today.getDate()).slice(-2);
+    f.days.forEach(function (d) { if (isNum(d.snow)) top = Math.max(top, d.snow); });
+    f.days.forEach(function (d) {
+      var s = isNum(d.snow) ? d.snow : 0, c = el("div", "fc-day"), dt = new Date(String(d.date) + "T12:00:00");
+      c.appendChild(el("div", "n" + (s < 0.05 ? " zero" : ""), s < 0.05 ? "0" : s < 10 ? s.toFixed(1) : fmt(s)));
+      var track = el("div", "track"); if (s >= 0.05) { var bar = el("div", "bar"); bar.style.height = Math.max(3, (s / top) * 68).toFixed(1) + "px"; track.appendChild(bar); } c.appendChild(track);
+      c.appendChild(el("div", "d", d.date === today ? "Today" : isNaN(dt) ? "" : dt.toLocaleDateString("en-US", { weekday: "short" })));
+      c.setAttribute("aria-label", (isNaN(dt) ? "" : dt.toLocaleDateString("en-US", { weekday: "long" }) + ": ") + s.toFixed(1) + " inches");
+      days.appendChild(c);
+    });
+    box.appendChild(head); box.appendChild(days);
   }
   function renderReported() {
     var box = $("#reported"), r = DATA.resorts[state.resort], items = reportedItems(r), D = derive(r);
@@ -517,7 +577,7 @@ footer a { color: inherit; }
       tile("", "Average season", fmt(c.avg[n - 1]), "in", D.past.length + " seasons, " + D.past[0].season + " to " + last(D.past).season) +
       tile("", "Biggest season", fmt(c.maxS.cum[n - 1]), "in", c.maxS.season) +
       tile("", "Leanest season", fmt(c.minS.cum[n - 1]), "in", c.minS.season);
-    renderReported(); renderSeasons(); renderLegend(); renderChart(animate); renderTable();
+    renderForecast(); renderReported(); renderSeasons(); renderLegend(); renderChart(animate); renderTable();
   }
 
   function visibleSeasons() {
@@ -823,15 +883,11 @@ footer a { color: inherit; }
     $("#asof").textContent = "SNOTEL station readings through " + d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
     $("#stations").textContent = DATA.resorts.map(function (r) { return r.name + " at " + r.station.name + " (" + r.station.elev.toLocaleString("en-US") + " ft)"; }).join("; ");
     $("#msg").hidden = true; $("#app").hidden = false;
-    renderStakes(); renderPicker(); bindChart(); renderResort(true); renderWidget();
+    renderStakes(); updateStakeReps(); renderPicker(); bindChart(); renderResort(true); renderWidget();
     $("#m-cum").addEventListener("click", function () { setMetric("cum"); });
     $("#m-depth").addEventListener("click", function () { setMetric("depth"); });
     $("#z-full").addEventListener("click", function () { setZoom(false); });
     $("#z-now").addEventListener("click", function () { setZoom(true); });
-    fetch("reported.json", { cache: "no-store" })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { if (j && j.resorts) { REPORTED = j; updateStakeReps(); renderReported(); } })
-      .catch(function () {});
   }
   function setZoom(z) {
     state.zoom = z; state.hover = null;
@@ -845,10 +901,15 @@ footer a { color: inherit; }
   }
   bindMenu(); applyView();
   try { sky(); } catch (e) {}
-  fetch("data.json", { cache: "no-store" })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(start)
-    .catch(function () { $("#msg").textContent = "The station readings did not load. Reload the page to try again."; });
+  var optional = function (url) { return fetch(url, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
+  Promise.all([
+    fetch("data.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    optional("reported.json"), optional("forecast.json")
+  ]).then(function (got) {
+    REPORTED = got[1] && got[1].resorts ? got[1] : null;
+    FORECAST = usableForecast(got[2]);
+    start(got[0]);
+  }).catch(function () { $("#msg").textContent = "The station readings did not load. Reload the page to try again."; });
 })();
 </script>
 </body>
