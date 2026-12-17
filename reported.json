@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-16",
+ "fetched": "2026-12-17",
  "resorts": {
   "winter-park": [
    {
@@ -8,7 +8,7 @@
     "total": 66.0,
     "week": null,
     "base": 22.0,
-    "asOf": "2026-12-16",
+    "asOf": "2026-12-17",
     "auto": true,
     "secondary": false
    }
@@ -19,8 +19,8 @@
     "url": "https://www.aspensnowmass.com/four-mountains/snow-report",
     "total": null,
     "week": 10.0,
-    "base": 25.0,
-    "asOf": "2026-12-16",
+    "base": 24.0,
+    "asOf": "2026-12-17",
     "auto": true,
     "secondary": false
    },
@@ -28,9 +28,9 @@
     "name": "Snowmass",
     "url": "https://www.aspensnowmass.com/four-mountains/snow-report",
     "total": null,
-    "week": 12.0,
-    "base": 30.0,
-    "asOf": "2026-12-16",
+    "week": 11.0,
+    "base": 29.0,
+    "asOf": "2026-12-17",
     "auto": true,
     "secondary": false
    }
@@ -42,7 +42,7 @@
     "total": 139.0,
     "week": 29.0,
     "base": 56.0,
-    "asOf": "2026-12-16",
+    "asOf": "2026-12-17",
     "auto": true,
     "secondary": false
    },
@@ -51,8 +51,8 @@
     "url": "https://www.alta.com/weather",
     "total": 136.0,
     "week": null,
-    "base": 60.0,
-    "asOf": "2026-12-16",
+    "base": 58.0,
+    "asOf": "2026-12-17",
     "auto": true,
     "secondary": false
    }
@@ -64,7 +64,7 @@
     "total": 33.5,
     "week": 4.0,
     "base": 27.0,
-    "asOf": "2026-12-16",
+    "asOf": "2026-12-17",
     "auto": true,
     "secondary": false
    }
@@ -75,18 +75,18 @@
     "url": "https://www.jacksonhole.com/mountain-report",
     "total": 119.0,
     "week": null,
-    "base": 53.0,
-    "asOf": "2026-12-16",
+    "base": 50.0,
+    "asOf": "2026-12-17",
     "auto": true,
     "secondary": false
    },
    {
     "name": "Jackson Hole mid-mountain",
     "url": "https://www.jacksonhole.com/mountain-report",
-    "total": 84.0,
+    "total": 83.0,
     "week": null,
-    "base": 38.0,
-    "asOf": "2026-12-16",
+    "base": 35.0,
+    "asOf": "2026-12-17",
     "auto": true,
     "secondary": true
    }
@@ -96,9 +96,9 @@
     "name": "Big Sky",
     "url": "https://www.bigskyresort.com/snow-report",
     "total": null,
-    "week": 28.0,
-    "base": 36.0,
-    "asOf": "2026-12-16",
+    "week": 29.0,
+    "base": 33.0,
+    "asOf": "2026-12-17",
     "auto": true,
     "secondary": false
    }
@@ -110,7 +110,7 @@
     "total": 89.0,
     "week": 0.0,
     "base": 41.0,
-    "asOf": "2026-12-16",
+    "asOf": "2026-12-17",
     "auto": true,
     "secondary": false
    }
@@ -119,10 +119,10 @@
    {
     "name": "Steamboat mid-mountain",
     "url": "https://www.steamboat.com/the-mountain/mountain-report",
-    "total": 51.0,
+    "total": 54.0,
     "week": null,
-    "base": 23.0,
-    "asOf": "2026-12-16",
+    "base": 22.0,
+    "asOf": "2026-12-17",
     "auto": true,
     "secondary": false
    }
