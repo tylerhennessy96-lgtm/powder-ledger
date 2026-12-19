@@ -18,9 +18,9 @@
     "name": "Aspen Mountain",
     "url": "https://www.aspensnowmass.com/four-mountains/snow-report",
     "total": null,
-    "week": 10.0,
+    "week": 6.0,
     "base": 23.0,
-    "asOf": "2026-12-18",
+    "asOf": "2026-12-19",
     "auto": true,
     "secondary": false
    },
@@ -28,9 +28,9 @@
     "name": "Snowmass",
     "url": "https://www.aspensnowmass.com/four-mountains/snow-report",
     "total": null,
-    "week": 11.0,
-    "base": 29.0,
-    "asOf": "2026-12-18",
+    "week": 4.0,
+    "base": 28.0,
+    "asOf": "2026-12-19",
     "auto": true,
     "secondary": false
    }
@@ -40,9 +40,9 @@
     "name": "Snowbird",
     "url": "https://www.snowbird.com/the-mountain/mountain-report/current-conditions-weather/",
     "total": 139.0,
-    "week": 26.0,
-    "base": 55.0,
-    "asOf": "2026-12-18",
+    "week": 17.0,
+    "base": 54.0,
+    "asOf": "2026-12-19",
     "auto": true,
     "secondary": false
    },
@@ -51,8 +51,8 @@
     "url": "https://www.alta.com/weather",
     "total": 136.0,
     "week": null,
-    "base": 55.0,
-    "asOf": "2026-12-18",
+    "base": 54.0,
+    "asOf": "2026-12-19",
     "auto": true,
     "secondary": false
    }
@@ -73,20 +73,20 @@
    {
     "name": "Jackson Hole summit",
     "url": "https://www.jacksonhole.com/mountain-report",
-    "total": 119.0,
+    "total": 121.0,
     "week": null,
     "base": 48.0,
-    "asOf": "2026-12-18",
+    "asOf": "2026-12-19",
     "auto": true,
     "secondary": false
    },
    {
     "name": "Jackson Hole mid-mountain",
     "url": "https://www.jacksonhole.com/mountain-report",
-    "total": 83.0,
+    "total": 85.0,
     "week": null,
-    "base": 33.0,
-    "asOf": "2026-12-18",
+    "base": 34.0,
+    "asOf": "2026-12-19",
     "auto": true,
     "secondary": true
    }
@@ -96,8 +96,8 @@
     "name": "Big Sky",
     "url": "https://www.bigskyresort.com/snow-report",
     "total": null,
-    "week": 23.0,
-    "base": 33.0,
+    "week": 20.0,
+    "base": 31.0,
     "asOf": "2026-12-19",
     "auto": true,
     "secondary": false
@@ -110,7 +110,7 @@
     "total": 89.0,
     "week": 0.0,
     "base": 40.0,
-    "asOf": "2026-12-18",
+    "asOf": "2026-12-19",
     "auto": true,
     "secondary": false
    }
@@ -121,7 +121,7 @@
     "url": "https://www.steamboat.com/the-mountain/mountain-report",
     "total": 54.0,
     "week": null,
-    "base": 21.0,
+    "base": 20.0,
     "asOf": "2026-12-19",
     "auto": true,
     "secondary": false
