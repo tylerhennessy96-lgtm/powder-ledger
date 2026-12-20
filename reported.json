@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-19",
+ "fetched": "2026-12-20",
  "resorts": {
   "winter-park": [
    {
@@ -8,7 +8,7 @@
     "total": 66.0,
     "week": null,
     "base": 21.0,
-    "asOf": "2026-12-19",
+    "asOf": "2026-12-20",
     "auto": true,
     "secondary": false
    }
@@ -64,7 +64,7 @@
     "total": 33.5,
     "week": 4.0,
     "base": 27.0,
-    "asOf": "2026-12-19",
+    "asOf": "2026-12-20",
     "auto": true,
     "secondary": false
    }
@@ -97,8 +97,8 @@
     "url": "https://www.bigskyresort.com/snow-report",
     "total": null,
     "week": 20.0,
-    "base": 31.0,
-    "asOf": "2026-12-19",
+    "base": 35.0,
+    "asOf": "2026-12-20",
     "auto": true,
     "secondary": false
    }
@@ -122,7 +122,7 @@
     "total": 54.0,
     "week": null,
     "base": 20.0,
-    "asOf": "2026-12-19",
+    "asOf": "2026-12-20",
     "auto": true,
     "secondary": false
    }
