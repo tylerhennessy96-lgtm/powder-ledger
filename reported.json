@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-20",
+ "fetched": "2026-12-21",
  "resorts": {
   "winter-park": [
    {
@@ -8,7 +8,7 @@
     "total": 66.0,
     "week": null,
     "base": 20.0,
-    "asOf": "2026-12-20",
+    "asOf": "2026-12-21",
     "auto": true,
     "secondary": false
    }
@@ -51,7 +51,7 @@
     "url": "https://www.alta.com/weather",
     "total": 136.0,
     "week": null,
-    "base": 53.0,
+    "base": 52.0,
     "asOf": "2026-12-20",
     "auto": true,
     "secondary": false
@@ -64,7 +64,7 @@
     "total": 33.5,
     "week": 4.0,
     "base": 27.0,
-    "asOf": "2026-12-20",
+    "asOf": "2026-12-21",
     "auto": true,
     "secondary": false
    }
@@ -96,9 +96,9 @@
     "name": "Big Sky",
     "url": "https://www.bigskyresort.com/snow-report",
     "total": null,
-    "week": 20.0,
-    "base": 33.0,
-    "asOf": "2026-12-20",
+    "week": 15.0,
+    "base": null,
+    "asOf": "2026-12-21",
     "auto": true,
     "secondary": false
    }
@@ -110,7 +110,7 @@
     "total": 89.0,
     "week": 0.0,
     "base": 40.0,
-    "asOf": "2026-12-19",
+    "asOf": "2026-12-20",
     "auto": true,
     "secondary": false
    }
@@ -122,7 +122,7 @@
     "total": 54.0,
     "week": null,
     "base": 19.0,
-    "asOf": "2026-12-20",
+    "asOf": "2026-12-21",
     "auto": true,
     "secondary": false
    }
