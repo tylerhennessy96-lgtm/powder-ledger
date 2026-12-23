@@ -5,7 +5,7 @@
    {
     "name": "Winter Park",
     "url": "https://www.winterparkresort.com/the-mountain/mountain-report",
-    "total": 72.0,
+    "total": 75.0,
     "week": null,
     "base": 24.0,
     "asOf": "2026-12-23",
@@ -18,9 +18,9 @@
     "name": "Aspen Mountain",
     "url": "https://www.aspensnowmass.com/four-mountains/snow-report",
     "total": null,
-    "week": 10.0,
+    "week": 9.0,
     "base": 28.0,
-    "asOf": "2026-12-22",
+    "asOf": "2026-12-23",
     "auto": true,
     "secondary": false
    },
@@ -28,9 +28,9 @@
     "name": "Snowmass",
     "url": "https://www.aspensnowmass.com/four-mountains/snow-report",
     "total": null,
-    "week": 9.0,
+    "week": 8.0,
     "base": 33.0,
-    "asOf": "2026-12-22",
+    "asOf": "2026-12-23",
     "auto": true,
     "secondary": false
    }
@@ -39,20 +39,20 @@
    {
     "name": "Snowbird",
     "url": "https://www.snowbird.com/the-mountain/mountain-report/current-conditions-weather/",
-    "total": 154.0,
-    "week": 21.0,
+    "total": 158.0,
+    "week": 19.0,
     "base": 62.0,
-    "asOf": "2026-12-22",
+    "asOf": "2026-12-23",
     "auto": true,
     "secondary": false
    },
    {
     "name": "Alta",
     "url": "https://www.alta.com/weather",
-    "total": 154.0,
+    "total": 156.0,
     "week": null,
     "base": 65.0,
-    "asOf": "2026-12-22",
+    "asOf": "2026-12-23",
     "auto": true,
     "secondary": false
    }
@@ -61,9 +61,9 @@
    {
     "name": "Taos Ski Valley",
     "url": "https://www.skitaos.com/weather",
-    "total": 35.5,
-    "week": 4.0,
-    "base": 27.0,
+    "total": 39.5,
+    "week": 9.0,
+    "base": 35.0,
     "asOf": "2026-12-23",
     "auto": true,
     "secondary": false
@@ -73,20 +73,20 @@
    {
     "name": "Jackson Hole summit",
     "url": "https://www.jacksonhole.com/mountain-report",
-    "total": 125.0,
+    "total": 127.0,
     "week": null,
-    "base": 51.0,
-    "asOf": "2026-12-22",
+    "base": 52.0,
+    "asOf": "2026-12-23",
     "auto": true,
     "secondary": false
    },
    {
     "name": "Jackson Hole mid-mountain",
     "url": "https://www.jacksonhole.com/mountain-report",
-    "total": 87.0,
+    "total": 89.0,
     "week": null,
     "base": 32.0,
-    "asOf": "2026-12-22",
+    "asOf": "2026-12-23",
     "auto": true,
     "secondary": true
    }
@@ -107,10 +107,10 @@
    {
     "name": "Wolf Creek",
     "url": "https://wolfcreekski.com/snow-report/",
-    "total": 96.0,
-    "week": 7.0,
-    "base": 46.0,
-    "asOf": "2026-12-22",
+    "total": 99.0,
+    "week": 10.0,
+    "base": 48.0,
+    "asOf": "2026-12-23",
     "auto": true,
     "secondary": false
    }
@@ -119,9 +119,9 @@
    {
     "name": "Steamboat mid-mountain",
     "url": "https://www.steamboat.com/the-mountain/mountain-report",
-    "total": 58.0,
+    "total": 60.0,
     "week": null,
-    "base": 21.0,
+    "base": 22.0,
     "asOf": "2026-12-23",
     "auto": true,
     "secondary": false
