@@ -1,7 +1,7 @@
 # Powder Ledger
 
-A snowfall tracker for eight Rocky Mountain resorts: Winter Park, Aspen / Snowmass,
-Snowbird / Alta, Taos, Jackson Hole, Big Sky, Wolf Creek and Steamboat. It shows this season to date
+A snowfall tracker for nine Rocky Mountain resorts: Winter Park, Aspen / Snowmass,
+Snowbird / Alta, Taos, Jackson Hole, Big Sky, Wolf Creek, Steamboat and Telluride. It shows this season to date
 against each of the last ten seasons, their average, and the biggest and leanest years.
 
 ## Files
@@ -26,7 +26,7 @@ day's rise in snow depth, so totals run well below resort-reported figures.
 A season is October 1 to May 31.
 
 Resort-reported totals come from each resort's own snow report or the public feed behind it
-(Snowbird, Alta, Taos, Jackson Hole, Big Sky, Aspen Snowmass, Wolf Creek). Winter Park and Steamboat show their
+(Snowbird, Alta, Taos, Jackson Hole, Big Sky, Aspen Snowmass, Wolf Creek, Telluride). Winter Park and Steamboat show their
 figures only after the page loads, so those two are read through a headless browser (Playwright).
 A resort that publishes no season total shows its base depth instead.
 

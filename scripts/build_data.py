@@ -18,6 +18,7 @@ RESORTS = [
     ("big-sky", "Big Sky", "MT", "590:MT:SNTL", "Lone Mountain", 8820),
     ("wolf-creek", "Wolf Creek", "CO", "874:CO:SNTL", "Wolf Creek Summit", 10930),
     ("steamboat", "Steamboat", "CO", "709:CO:SNTL", "Rabbit Ears", 9390),
+    ("telluride", "Telluride", "CO", "586:CO:SNTL", "Lizard Head Pass", 10190),
 ]
 N_PAST = 10           # completed seasons kept behind the current one
 N_DAYS = 243          # Oct 1 .. May 31

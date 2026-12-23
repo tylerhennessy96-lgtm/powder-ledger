@@ -112,6 +112,18 @@ def wolfcreek():
             "base": num(base.group(1)) if base else None, "asOf": day(upd.group(1)) if upd else None}
 
 
+def telluride():
+    t = get("https://tellurideskiresort.com/snow-report/")
+    t = re.sub(r"<(script|style)[\s\S]*?</\1>", " ", t)
+    t = re.sub(r"(\|\s*)+", "|", html.unescape(re.sub(r"<[^>]+>", "|", t)))
+    total = re.search(r"Season total\|\s*([\d.]+)", t)
+    base = re.search(r"Snow depth\|\s*([\d.]+)", t)
+    week = re.search(r"Last 7 days\|\s*([\d.]+)", t)
+    upd = re.search(r"Last Updated:\s*([A-Z][a-z]+ \d{1,2}, \d{4})", t)
+    return {"total": num(total.group(1)), "week": num(week.group(1)) if week else None,
+            "base": num(base.group(1)) if base else None, "asOf": day(upd.group(1)) if upd else None}
+
+
 # resort id -> mountains shown for it: (name, link people can open, reader or None[, secondary plot])
 SOURCES = {
     "winter-park": [("Winter Park", "https://www.winterparkresort.com/the-mountain/mountain-report",
@@ -133,6 +145,7 @@ SOURCES = {
     "wolf-creek": [("Wolf Creek", "https://wolfcreekski.com/snow-report/", wolfcreek)],
     "steamboat": [("Steamboat mid-mountain", "https://www.steamboat.com/the-mountain/mountain-report",
                    lambda: rendered("https://www.steamboat.com/the-mountain/mountain-report"))],
+    "telluride": [("Telluride", "https://tellurideskiresort.com/snow-report/", telluride)],
 }
 
 

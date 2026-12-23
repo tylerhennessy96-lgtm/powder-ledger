@@ -126,6 +126,18 @@
     "auto": true,
     "secondary": false
    }
+  ],
+  "telluride": [
+   {
+    "name": "Telluride",
+    "url": "https://tellurideskiresort.com/snow-report/",
+    "total": 92.0,
+    "week": 9.0,
+    "base": 35.0,
+    "asOf": "2026-12-23",
+    "auto": true,
+    "secondary": false
+   }
   ]
  }
 }
