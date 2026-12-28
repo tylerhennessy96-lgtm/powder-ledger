@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-27",
+ "fetched": "2026-12-28",
  "resorts": {
   "winter-park": [
    {
@@ -8,7 +8,7 @@
     "total": 79.0,
     "week": null,
     "base": 25.0,
-    "asOf": "2026-12-27",
+    "asOf": "2026-12-28",
     "auto": true,
     "secondary": false
    }
@@ -64,7 +64,7 @@
     "total": 41.0,
     "week": 9.0,
     "base": 33.0,
-    "asOf": "2026-12-27",
+    "asOf": "2026-12-28",
     "auto": true,
     "secondary": false
    }
@@ -98,7 +98,7 @@
     "total": null,
     "week": 15.0,
     "base": 46.0,
-    "asOf": "2026-12-27",
+    "asOf": "2026-12-28",
     "auto": true,
     "secondary": false
    }
@@ -122,7 +122,7 @@
     "total": 66.0,
     "week": null,
     "base": 22.0,
-    "asOf": "2026-12-27",
+    "asOf": "2026-12-28",
     "auto": true,
     "secondary": false
    }
