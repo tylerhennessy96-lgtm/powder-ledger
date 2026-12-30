@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-29",
+ "fetched": "2026-12-30",
  "resorts": {
   "winter-park": [
    {
@@ -8,7 +8,7 @@
     "total": 79.0,
     "week": null,
     "base": 24.0,
-    "asOf": "2026-12-29",
+    "asOf": "2026-12-30",
     "auto": true,
     "secondary": false
    }
@@ -62,9 +62,9 @@
     "name": "Taos Ski Valley",
     "url": "https://www.skitaos.com/weather",
     "total": 41.0,
-    "week": 6.0,
+    "week": 0.0,
     "base": 32.0,
-    "asOf": "2026-12-29",
+    "asOf": "2026-12-30",
     "auto": true,
     "secondary": false
    }
@@ -96,9 +96,9 @@
     "name": "Big Sky",
     "url": "https://www.bigskyresort.com/snow-report",
     "total": null,
-    "week": 12.0,
+    "week": 11.0,
     "base": 43.0,
-    "asOf": "2026-12-29",
+    "asOf": "2026-12-30",
     "auto": true,
     "secondary": false
    }
@@ -122,7 +122,7 @@
     "total": 66.0,
     "week": null,
     "base": 20.0,
-    "asOf": "2026-12-29",
+    "asOf": "2026-12-30",
     "auto": true,
     "secondary": false
    }
